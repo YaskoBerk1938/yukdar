@@ -1,0 +1,74 @@
+{
+  "giris": {
+    "baslik": [
+      "Barajdan villaya",
+      "kadar inşa",
+      "ediyoruz"
+    ],
+    "metin": "Hidroelektrik santrali, konut, endüstriyel tesis ve anahtar teslim yenileme işleri. Ankara merkezliyiz, 2014'ten beri sahadayız."
+  },
+  "kurumsal": {
+    "baslik": "Çeyrek asırlık saha tecrübesi, genç bir ekip",
+    "paragraflar": [
+      "Kurucularımız mesleğe yurt içinde ve yurt dışında taşeron ve şantiye şefi olarak başladı. Doğalgaz ve içme suyu boru hatlarında uzmanlaştılar, ardından konut, otel, endüstriyel tesis, köprü, yüzme havuzu ve sosyal tesis projelerini tamamladılar.",
+      "Türkiye'nin elektrik ihtiyacı için yapılan HES yatırımlarıyla birlikte hidroelektrik santrallerinde görev aldık ve kısa sürede birçok proje bitirdik. Her şantiyede işçi sağlığı ve güvenliği kurallarına tam uygun çalışmayı esas alıyoruz."
+    ],
+    "yillar": [
+      {
+        "yil": "2014",
+        "olay": "Yükdar İnşaat kuruldu"
+      },
+      {
+        "yil": "2018",
+        "olay": "Ekmas Konut Projesi, Mavişehir"
+      },
+      {
+        "yil": "2023",
+        "olay": "Solaris Güre Evleri, Edremit"
+      },
+      {
+        "yil": "2024",
+        "olay": "Esas Holding binası, Kavacık"
+      },
+      {
+        "yil": "2025",
+        "olay": "Hayırlı Sabancı Anadolu Lisesi, Bodrum"
+      }
+    ]
+  },
+  "kalite": {
+    "misyon": "Önce kaliteli iş gücüne, sonra makine ve ekipmana yatırım yaparak bölgede ve ülkemizde öncü firma olmak.",
+    "vizyon": "“Müşteri benim patronumdur” anlayışıyla çözüm odaklı üretim yapmak.",
+    "maddeler": [
+      {
+        "baslik": "Müşterilerimiz",
+        "metin": "Sürekli işbirliği içinde çalışır, beklentileri karşılar, yeni tasarımlara açık olur ve şikayetleri en aza indiririz."
+      },
+      {
+        "baslik": "Çalışanlarımız",
+        "metin": "Sağlıklı bir iş ortamında, gelecek kaygısı olmadan çalışmalarını sağlar, kişiye göre eğitim programları düzenleriz."
+      },
+      {
+        "baslik": "Tedarikçilerimiz",
+        "metin": "İlişkilerimizde sürekliliği korur, iş hacmimizi birlikte artırırız."
+      },
+      {
+        "baslik": "Toplum ve çevre",
+        "metin": "Çevreye duyarlı bir firma olarak mevzuata uyar, standartların gereklerini yerine getiririz."
+      },
+      {
+        "baslik": "Yatırımlarımız",
+        "metin": "Kaliteden taviz vermeden, yapılan yatırımın en kısa sürede kazançlı biçimde geri dönmesi için çalışırız."
+      }
+    ]
+  },
+  "iletisim": {
+    "telefon": "0532 372 08 00",
+    "whatsapp": "0532 372 08 00",
+    "sabit": "0312 426 60 10",
+    "eposta": "info@yukdar.com.tr",
+    "adres": "Cevizlidere Mahallesi, 1256. Cadde, 1227. Sokak No: 1/3, 06520 Çankaya / Ankara",
+    "saatler": "Pazartesi–Cumartesi, 08:30–18:00",
+    "unvan": "Yükdar İnşaat Taahhüt Turizm Madencilik Sanayi ve Ticaret Ltd. Şti."
+  }
+}

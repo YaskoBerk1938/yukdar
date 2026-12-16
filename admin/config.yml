@@ -1,0 +1,121 @@
+backend:
+  name: github
+  repo: YaskoBerk1938/yukdar
+  branch: main
+  auth_methods: [token]
+
+app_title: Yükdar yönetim paneli
+site_url: https://www.yukdar.com.tr
+media_folder: gorsel
+public_folder: /gorsel
+
+# Yüklenen fotoğraflar küçültülüp webp yapılır
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      slugify_filename: true
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 1800, height: 1800 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  transliterate_locale: tr
+
+editor:
+  preview: false
+
+collections:
+  - name: projeler
+    label: Projeler
+    label_singular: Proje
+    folder: icerik/projeler
+    create: true
+    extension: json
+    format: json
+    slug: '{{ad}}'
+    identifier_field: ad
+    summary: '{{ad}}'
+    sortable_fields:
+      fields: [sira, ad]
+      default: { field: sira, direction: ascending }
+    view_filters:
+      - { label: Girişte gösterilenler, field: giris, pattern: true }
+    view_groups:
+      - { label: Tür, field: tur }
+    fields:
+      - { name: ad, label: Proje adı, widget: string }
+      - name: tur
+        label: Tür
+        widget: select
+        options:
+          - { label: Konut, value: konut }
+          - { label: Enerji ve su, value: enerji }
+          - { label: Endüstriyel tesis, value: tesis }
+          - { label: Yenileme ve ticari, value: yenileme }
+          - { label: Okul ve otel, value: egitim }
+      - { name: foto, label: Fotoğraf, widget: image }
+      - { name: sira, label: Sıra, widget: number, value_type: int, default: 0, hint: Küçük sayı önce gelir. 0 bırakırsanız proje en başta çıkar. }
+      - { name: giris, label: Giriş fotoğraflarında göster, widget: boolean, default: false, required: false }
+      - { name: tanim, label: Yapılan işler, widget: text, required: false }
+      - { name: yer, label: Yer, widget: string, required: false, hint: 'Örnek: Kavacık / İstanbul' }
+      - { name: idare, label: İdare (işveren), widget: string, required: false }
+      - { name: yuklenici, label: Yüklenici, widget: string, required: false }
+      - { name: sozlesme, label: Sözleşme tarihi, widget: string, required: false }
+      - { name: bitis, label: Bitiş tarihi, widget: string, required: false }
+      - { name: baglanti, label: Proje sayfası bağlantısı, widget: string, required: false, pattern: ['^https?://.+', 'https:// ile başlamalı'], hint: Boş bırakırsanız düğme görünmez. }
+
+  - name: sayfa
+    label: Site yazıları
+    files:
+      - name: site
+        label: Yazılar ve iletişim bilgileri
+        file: icerik/site.json
+        format: json
+        fields:
+          - name: giris
+            label: Giriş
+            widget: object
+            fields:
+              - { name: baslik, label: Başlık satırları, label_singular: Satır, widget: list, field: { name: satir, label: Satır, widget: string } }
+              - { name: metin, label: Açıklama, widget: text }
+          - name: kurumsal
+            label: Kurumsal
+            widget: object
+            fields:
+              - { name: baslik, label: Başlık, widget: string }
+              - { name: paragraflar, label: Paragraflar, label_singular: Paragraf, widget: list, field: { name: paragraf, label: Paragraf, widget: text } }
+              - name: yillar
+                label: Yıllar
+                label_singular: Yıl
+                widget: list
+                summary: '{{yil}} {{olay}}'
+                fields:
+                  - { name: yil, label: Yıl, widget: string }
+                  - { name: olay, label: Olay, widget: string }
+          - name: kalite
+            label: Kalite politikası
+            widget: object
+            fields:
+              - { name: misyon, label: Misyon, widget: text }
+              - { name: vizyon, label: Vizyon, widget: text }
+              - name: maddeler
+                label: Maddeler
+                label_singular: Madde
+                widget: list
+                summary: '{{baslik}}'
+                fields:
+                  - { name: baslik, label: Başlık, widget: string }
+                  - { name: metin, label: Metin, widget: text }
+          - name: iletisim
+            label: İletişim
+            widget: object
+            fields:
+              - { name: telefon, label: Telefon, widget: string, hint: 'Başında 0 ile yazın: 0532 372 08 00' }
+              - { name: whatsapp, label: WhatsApp, widget: string, hint: Başında 0 ile yazın }
+              - { name: sabit, label: Sabit telefon, widget: string, hint: Başında 0 ile yazın }
+              - { name: eposta, label: E-posta, widget: string }
+              - { name: adres, label: Adres, widget: text }
+              - { name: saatler, label: Çalışma saatleri, widget: string }
+              - { name: unvan, label: Firma ünvanı, widget: string }

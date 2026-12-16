@@ -46,7 +46,7 @@ let tur = '', tamami = false;
 function diz() {
   let n = 0;
   kartlar.forEach(k => k.hidden = !((!tur || k.dataset.tur === tur) && (tur || tamami || n++ < ILK)));
-  hepsi.hidden = !!tur || tamami;
+  hepsi.hidden = !!tur || tamami || kartlar.length <= ILK;
   $$('.suz button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tur === tur));
 }
 async function dizGecisle() {
@@ -59,26 +59,21 @@ $('.suz').onclick = e => {
 };
 hepsi.onclick = () => {
   tamami = true; dizGecisle();
-  $('a', kartlar[ILK]).focus({ preventScroll: true });
+  $('a', kartlar[ILK])?.focus({ preventScroll: true });
 };
 diz();
 
-/* Proje penceresi. Künyesi olmayan projede yalnızca ad, tür ve bağlantı görünür. */
-const KUNYE = {
-  'ekmas-konut-projesi': { tanim: 'Ticari alanlar ve bir konut bloğundan oluşan projenin betonarme inşaat işlerini yaptık. İmalatlar Kasım 2018\'de tamamlanıp işverene teslim edildi.', Yer: 'Mavişehir / İzmir', İdare: 'Ekmas İnşaat', Yüklenici: 'Salihoğlu İnşaat Ltd. Şti.', Bitiş: '2018' },
-  'solaris-gure-evleri': { tanim: 'Kendi arsamız üzerinde, her biri ayrı havuzlu, asansörlü, yerden ısıtmalı ve şömineli 6 villa. İskanları alındı.', Yer: 'Güre / Edremit', İdare: 'Yatırım projesi', Yüklenici: 'Yükdar İnşaat', Bitiş: '2023' },
-  'esas-holding-holding-binasi-renevasyonu': { tanim: 'Yönetim binasında yeni güvenlik ve danışma binaları, dış cephe, karşılama lobisi, personel dinlenme alanları, yemekhane, mutfak ve asansörler anahtar teslim yenilendi.', Yer: 'Kavacık / İstanbul', İdare: 'Esas Gayrimenkul', Yüklenici: 'Yükdar İnşaat', Sözleşme: '10.06.2024', Bitiş: '30.10.2024' },
-  'hayirli-sabanci-anadolu-lisesi': { tanim: 'Spor alanlarının zemini, ekipmanı ve tel çitleri, tören alanının renkli asfaltı, dış cephe ve iç boya, kapılar ve bütün çatı izolasyonu yenilendi.', Yer: 'Turgutreis / Bodrum', İdare: 'İl Milli Eğitim Müdürlüğü', Yüklenici: 'Yükdar İnşaat', Sözleşme: '05.10.2025', Bitiş: '30.11.2025' }
-};
+/* Proje penceresi. Künye, karttaki data-kunye içinden okunur. */
 const pencere = $('dialog'), dFoto = $('dialog img');
 let kartFoto;
 function doldur(a) {
-  const { tanim = '', ...bilgi } = KUNYE[a.pathname.slice(1)] || { Tür: $('small', a).textContent };
+  const { tanim, baglanti, ...bilgi } = JSON.parse(a.parentNode.dataset.kunye);
   kartFoto = $('img', a);
   dFoto.src = kartFoto.src;
   $('#d-ad').textContent = $('b', a).textContent;
   $('.tanim').textContent = tanim;
-  $('.ic .btn').href = a.href;
+  $('.ic .btn').hidden = !baglanti;
+  if (baglanti) $('.ic .btn').href = baglanti;
   $('.ic dl').replaceChildren(...Object.entries(bilgi).flatMap(([k, v]) =>
     [['dt', k], ['dd', v]].map(([e, t]) => Object.assign(document.createElement(e), { textContent: t }))));
 }

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yükdar İnşaat</title>
+<meta name="description" content="Yükdar İnşaat: hidroelektrik santrali, konut, endüstriyel tesis ve anahtar teslim yenileme işleri. Ankara merkezli, 2014'ten beri.">
+<link rel="canonical" href="https://www.yukdar.com.tr/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Yükdar İnşaat">
+<meta property="og:description" content="Barajdan villaya, {{adet}} proje.">
+<meta property="og:image" content="https://www.yukdar.com.tr/gorsel/162026112015404.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#projeler">İçeriğe geç</a>
+
+<header class="ust">
+  <a class="logo" href="#giris"><img src="gorsel/logo-300.png" width="300" height="96" alt="Yükdar İnşaat"></a>
+  <nav id="menu" aria-label="Ana menü">
+    <a href="#projeler">Projeler</a>
+    <a href="#kurumsal">Kurumsal</a>
+    <a href="#kalite">Kalite politikası</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+  <a class="tel" href="tel:{{telefonNo}}">{{telefon}}</a>
+  <button class="ac" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+</header>
+
+<main>
+<section class="giris" id="giris">
+  <div class="soz">
+    <h1>{{baslik}}</h1>
+    <p>{{girisMetin}}</p>
+    <div class="dugmeler">
+      <a class="btn" href="#projeler">Projeleri gör</a>
+      <a class="btn cizgi" href="#iletisim">Bize ulaşın</a>
+    </div>
+  </div>
+  <div class="sahne" role="group" aria-label="Öne çıkan projeler">
+    <div class="kareler">{{kareler}}</div>
+    <div class="kumanda">
+      <div class="secim">{{secim}}</div>
+      <button class="dur" type="button">Durdur</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projeler">
+  <div class="bas">
+    <h2>Projeler</h2>
+    <div class="suz" role="group" aria-label="Projeleri türe göre süz">{{suzgec}}</div>
+  </div>
+  <ul class="izgara">{{kartlar}}</ul>
+  <button class="btn cizgi hepsi" type="button" hidden>{{adet}} projenin tamamını göster</button>
+</section>
+
+<section class="band koyu" id="kurumsal">
+  <div class="iki">
+    <h2>{{kurumsalBaslik}}</h2>
+    <div class="metin">{{paragraflar}}</div>
+  </div>
+  <ol class="yillar">{{yillar}}</ol>
+</section>
+
+<section class="band" id="kalite">
+  <div class="iki">
+    <div>
+      <h2>Kalite politikamız</h2>
+      <dl>
+        <dt>Misyonumuz</dt>
+        <dd>{{misyon}}</dd>
+        <dt>Vizyonumuz</dt>
+        <dd>{{vizyon}}</dd>
+      </dl>
+    </div>
+    <div class="sozler">{{maddeler}}</div>
+  </div>
+</section>
+
+<section class="band mavi" id="iletisim">
+  <div class="iki">
+    <div>
+      <h2>Projenizi konuşalım</h2>
+      <a class="buyuk" href="tel:{{telefonNo}}">{{telefon}}</a>
+      <div class="dugmeler">
+        <a class="btn" href="https://wa.me/{{whatsappNo}}">WhatsApp'tan yazın</a>
+        <a class="btn cizgi" href="mailto:{{eposta}}">{{eposta}}</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Ankara ofis</dt>
+      <dd>{{adres}}<br><a href="https://www.google.com/maps/search/?api=1&amp;query={{harita}}">Haritada aç</a></dd>
+      <dt>Sabit telefon</dt>
+      <dd><a href="tel:{{sabitNo}}">{{sabit}}</a></dd>
+      <dt>Çalışma saatleri</dt>
+      <dd>{{saatler}}</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© {{yil}} {{unvan}}</span>
+  <a href="#giris">Başa dön</a>
+</footer>
+
+<dialog aria-labelledby="d-ad">
+  <img alt="">
+  <div class="ic">
+    <h2 id="d-ad"></h2>
+    <p class="tanim"></p>
+    <dl></dl>
+    <a class="btn" href="#">Proje sayfasına git</a>
+  </div>
+  <button class="kapat" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
+<script src="site.js"></script>
+</body>
+</html>
